@@ -1,0 +1,245 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Real Bloom ❤️</title>
+    <style>
+        :root {
+            --pink: #ff4d6d;
+            --light-pink: #fff0f3;
+            --accent: #590d22;
+        }
+
+
+        body {
+            background-color: var(--light-pink);
+            font-family: 'Georgia', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+            color: #333;
+        }
+
+
+        .screen {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+            width: 90%;
+            max-width: 450px;
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+            position: absolute;
+            z-index: 10;
+        }
+
+
+        .hidden { opacity: 0; transform: scale(0.9); pointer-events: none; z-index: 0; }
+        .visible { opacity: 1; transform: scale(1); pointer-events: auto; z-index: 10; }
+
+
+        input {
+            padding: 12px;
+            border-radius: 10px;
+            border: 2px solid var(--pink);
+            margin: 15px 0;
+            outline: none;
+            width: 80%;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+
+        button {
+            background: var(--pink);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 15px;
+            transition: 0.2s;
+        }
+
+
+        button:hover { transform: scale(1.05); background: #ff758f; }
+        .btn-no { background: #999; margin-left: 10px; }
+
+
+        .bengali-text { color: var(--accent); font-style: italic; margin-bottom: 20px; }
+
+
+        /* LETTER PAGE STYLES */
+        .letter-content {
+            text-align: left;
+            line-height: 1.7;
+            font-size: 1.05rem;
+            max-height: 350px;
+            overflow-y: auto;
+            padding-right: 15px;
+            color: #444;
+            border-left: 3px solid var(--pink);
+            padding-left: 15px;
+        }
+
+
+        /* NEW ROMANTIC FINAL PAGE STYLES */
+        .glowing-heart-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 30px auto;
+        }
+
+
+        .glowing-heart {
+            font-size: 100px;
+            color: var(--pink);
+            animation: pulse 1.5s infinite;
+            text-shadow: 0 0 20px rgba(255, 77, 109, 0.7);
+        }
+
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; text-shadow: 0 0 30px rgba(255, 77, 109, 0.9); }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+
+
+        .final-message {
+            font-size: 1.2rem;
+            color: #555;
+            line-height: 1.6;
+            margin-top: 20px;
+        }
+
+
+        .signature {
+            margin-top: 30px;
+            font-style: italic;
+            font-size: 1.3rem;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+
+        /* Floating Hearts Animation */
+        .heart {
+            position: absolute;
+            color: var(--pink);
+            animation: float 4s linear forwards;
+            z-index: 1;
+            user-select: none;
+        }
+
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+
+    <div id="screen1" class="screen visible">
+        <h2 style="color: var(--pink);">🔒 A Little Secret...</h2>
+        <p class="bengali-text">Ami jani tumi eitai khujcho...</p>
+        <p>To enter, please enter our special date (DDMM):</p>
+        <input type="text" id="passInput" placeholder="DDMM">
+        <br>
+        <button onclick="checkPass()">Unlock My Heart</button>
+    </div>
+
+
+    <div id="screen2" class="screen hidden">
+        <h2 style="color: var(--pink);">Hey Gorgeous!! 🐶</h2>
+        <p>I made something special for you.<br>Do you want to see?</p>
+        <div style="display: flex; justify-content: center;">
+            <button onclick="nextScreen(3)">Yes!</button>
+            <button class="btn-no" onclick="alert('Try again! 😂')">No</button>
+        </div>
+    </div>
+
+
+    <div id="screen3" class="screen hidden">
+        <h2 style="color: var(--pink);">Shubho Janmadin! 🎂</h2>
+        <p>Happy Birthday to my "Pasandida Aurat".</p>
+        <p>You make every day brighter just by being you.</p>
+        <p>Stay cute, stay happy, stay mine. ❤️</p>
+        <button onclick="nextScreen(4)">Read My Note 💌</button>
+    </div>
+
+
+    <div id="screen4" class="screen hidden">
+        <h2 style="color: var(--pink);">To My Favorite Person...</h2>
+        <div class="letter-content">
+            <p>Today is all about you, and I couldn't let it pass without telling you how much you mean to me.</p>
+            <p>You are the one for whom I cheer the most. I want to be your safe place—the one you can tell everything to at the end of your day. The one you don't have to think before telling.</p>
+            <p>I have broken your heart many times, I have hurt you, but I promise to keep trying, every single day.</p>
+            <p>Our journey is my favorite story. I'm so incredibly lucky to have you.</p>
+        </div>
+        <button onclick="nextScreen(5)">One Last Thing ✨</button>
+    </div>
+
+
+    <div id="screen5" class="screen hidden">
+        <h2 style="color: var(--pink);">Forever Yours</h2>
+        
+        <div class="glowing-heart-container">
+            <div class="glowing-heart">❤️</div>
+        </div>
+        
+        <div class="final-message">
+            <p>My love for you is like a heartbeat—<br>steady, strong, and always there.</p>
+            <p>You are my "real bloom," now and always.</p>
+        </div>
+        
+        <div class="signature">— Only Yours ❤️</div>
+    </div>
+
+
+    <script>
+        function checkPass() {
+            const pass = document.getElementById('passInput').value;
+            // Password is set to 2504 (25th April)
+            if(pass === '2504') {
+                nextScreen(2);
+                // Start floating hearts background
+                setInterval(createHeart, 300);
+            } else {
+                alert("Only my girl knows the password! ❤️");
+            }
+        }
+
+
+        function nextScreen(num) {
+            document.querySelectorAll('.screen').forEach(s => {
+                s.classList.add('hidden');
+                s.classList.remove('visible');
+            });
+            document.getElementById('screen' + num).classList.add('visible');
+            document.getElementById('screen' + num).classList.remove('hidden');
+        }
+
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }
+    </script>
+</body>
+</html>
